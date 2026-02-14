@@ -38,8 +38,10 @@ app.get("/inventory", (req, res) => {
 // GET /inventory/:id - returns remaining quantity of an item
 app.get("/inventory/:id", (req, res) => {
   const id = Number(req.params.id);
+
+  // invalid id (not an integer)
   if (!Number.isInteger(id)) {
-    return res.status(404).json({ error: "Item ID not found" });
+    return res.status(400).json({ error: "Invalid item ID" });
   }
 
   const item = inventory.find((it) => it.id === id);
@@ -53,8 +55,10 @@ app.get("/inventory/:id", (req, res) => {
 // PUT /inventory/:id - check item quantity and coins inserted, update both and set headers/body accordingly
 app.put("/inventory/:id", (req, res) => {
   const id = Number(req.params.id);
+
+  // invalid id (not an integer)
   if (!Number.isInteger(id)) {
-    return res.status(404).json({ error: "Item ID not found" });
+    return res.status(400).json({ error: "Invalid item ID" });
   }
 
   // find target item
