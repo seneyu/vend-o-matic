@@ -92,4 +92,5 @@ function resetState() {
   inventory.forEach((item) => (item.quantity = 5));
 }
 
-module.exports = { app, resetState };
+module.exports = app;
+module.exports.resetState = resetState;

@@ -1,5 +1,6 @@
 const request = require("supertest");
-const { app, resetState } = require("./server");
+const app = require("./server");
+const resetState = require("./server").resetState;
 
 beforeEach(() => {
   resetState();
