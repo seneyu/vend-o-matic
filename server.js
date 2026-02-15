@@ -65,7 +65,7 @@ app.put("/inventory/:id", (req, res) => {
   const item = inventory.find((it) => it.id === id);
   if (!item) return res.status(404).json({ error: "Item ID not found" });
 
-  // item out of stock
+  // item out of stock, x-coins show coins the machine has accepted
   if (item.quantity === 0) {
     return res.status(404).set("X-Coins", `${coinsInserted}`).send();
   }
@@ -87,6 +87,9 @@ app.put("/inventory/:id", (req, res) => {
     .json({ quantity: 1 });
 });
 
-app.listen(port, () => {
-  console.log(`Server lisening on port ${port}`);
-});
+function resetState() {
+  coinsInserted = 0;
+  inventory.forEach((item) => (item.quantity = 5));
+}
+
+module.exports = { app, resetState };
